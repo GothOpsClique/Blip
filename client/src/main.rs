@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 mod commands;
 mod session;
 
@@ -10,6 +11,13 @@ use commands::{
     cmd_me, cmd_messages, cmd_register, cmd_send, cmd_users, print_help, spawn_watcher, split_once,
 };
 use session::Session;
+=======
+use log::{error, info};
+use protocol::Message;
+use std::env;
+use tokio::io::{self, AsyncBufReadExt, BufReader};
+use tokio::net::TcpStream;
+>>>>>>> 3cf69b3 (feat(server/channels): add joinable channels WIP)
 
 #[tokio::main]
 async fn main() {
@@ -39,6 +47,7 @@ async fn main() {
             continue;
         }
 
+<<<<<<< HEAD
         let (cmd, rest) = split_once(line).unwrap_or((line, ""));
 
         match cmd {
@@ -109,6 +118,11 @@ async fn main() {
                 else { cmd_delete(&session, rest).await; }
             }
             _ => println!("Unknown command: '{cmd}'. Type 'help'"),
+=======
+        if let Err(e) = protocol::send_message(&mut writer, Message { msg: &trimmed.to_string(), channel: 1 }).await {
+            eprintln!("Error sending message: {}", e);
+            break;
+>>>>>>> 3cf69b3 (feat(server/channels): add joinable channels WIP)
         }
     }
 }
