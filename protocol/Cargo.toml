@@ -3,6 +3,7 @@ name = "protocol"
 version = "0.1.0"
 edition = "2024"
 build = "build.rs"
+<<<<<<< HEAD
 
 [build-dependencies]
 prost-build = "0.11"
@@ -12,3 +13,12 @@ protoc-bin-vendored = "3.2.0"
 serde = { version = "1.0", features = ["derive"] }
 uuid = { version = "1.0", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
+=======
+
+[dependencies]
+prost = "0.11"
+
+[build-dependencies]
+prost-build = "0.11"
+protoc-bin-vendored = "3.2.0"
+>>>>>>> cef45d1 (Server/channels proto (#7))
