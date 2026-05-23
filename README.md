@@ -23,7 +23,7 @@ cargo build --package tcp-client --bin tcp-client
 Start the server:
 
 ```bash
-cargo run --package tcp-server --bin tcp-server -- -- localhost:6666
+cargo run --package tcp-server --bin tcp-server -- localhost:6666
 ```
 
 Then start one or more clients in other terminals:
