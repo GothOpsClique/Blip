@@ -1,0 +1,46 @@
+syntax = "proto3";
+package blip.federation;
+
+// Federation messages for server-to-server replication
+message User {
+  string id = 1;
+  string username = 2;
+}
+
+message Guild {
+  string id = 1;
+  string name = 2;
+  string owner_id = 3;
+}
+
+message Channel {
+  string id = 1;
+  string guild_id = 2;
+  string name = 3;
+}
+
+message Message {
+  string id = 1;
+  string channel_id = 2;
+  string guild_id = 3;
+  string author_id = 4;
+  string content = 5;
+  int64 timestamp = 6;
+}
+
+// Replication sync messages
+message GuildSync {
+  repeated Guild guilds = 1;
+}
+
+message ChannelSync {
+  repeated Channel channels = 1;
+}
+
+message MessageSync {
+  repeated Message messages = 1;
+}
+
+message UserSync {
+  repeated User users = 1;
+}
