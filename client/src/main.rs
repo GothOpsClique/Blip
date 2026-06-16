@@ -52,58 +52,37 @@ async fn main() {
             }
             "help" | "h" | "?" => print_help(),
             "register" => {
-                if rest.is_empty() {
-                    println!("Usage: register <username>");
-                } else {
-                    cmd_register(&session, rest).await;
-                }
+                if rest.is_empty() { println!("Usage: register <username>"); }
+                else { cmd_register(&session, rest).await; }
             }
             "me" => cmd_me(&session).await,
             "users" => cmd_users(&session).await,
             "guilds" => cmd_guilds(&session).await,
             "guild" => {
-                if rest.is_empty() {
-                    println!("Usage: guild <id>");
-                } else {
-                    cmd_guild(&session, rest).await;
-                }
+                if rest.is_empty() { println!("Usage: guild <id>"); }
+                else { cmd_guild(&session, rest).await; }
             }
             "channels" => {
-                if rest.is_empty() {
-                    println!("Usage: channels <guild_id>");
-                } else {
-                    cmd_channels(&session, rest).await;
-                }
+                if rest.is_empty() { println!("Usage: channels <guild_id>"); }
+                else { cmd_channels(&session, rest).await; }
             }
             "create-guild" => {
-                if rest.is_empty() {
-                    println!("Usage: create-guild <name>");
-                } else {
-                    cmd_create_guild(&session, rest).await;
-                }
+                if rest.is_empty() { println!("Usage: create-guild <name>"); }
+                else { cmd_create_guild(&session, rest).await; }
             }
             "create-channel" => {
                 let (gid, name) = split_once(rest).unwrap_or((rest, ""));
-                if name.is_empty() {
-                    println!("Usage: create-channel <guild_id> <name>");
-                } else {
-                    cmd_create_channel(&session, gid, name).await;
-                }
+                if name.is_empty() { println!("Usage: create-channel <guild_id> <name>"); }
+                else { cmd_create_channel(&session, gid, name).await; }
             }
             "messages" => {
-                if rest.is_empty() {
-                    println!("Usage: messages <channel_id>");
-                } else {
-                    cmd_messages(&session, rest).await;
-                }
+                if rest.is_empty() { println!("Usage: messages <channel_id>"); }
+                else { cmd_messages(&session, rest).await; }
             }
             "send" => {
                 let (chan, msg) = split_once(rest).unwrap_or((rest, ""));
-                if msg.is_empty() {
-                    println!("Usage: send <channel_id> <message>");
-                } else {
-                    cmd_send(&session, chan, msg).await;
-                }
+                if msg.is_empty() { println!("Usage: send <channel_id> <message>"); }
+                else { cmd_send(&session, chan, msg).await; }
             }
             "watch" => {
                 if rest.is_empty() {
@@ -126,11 +105,8 @@ async fn main() {
                 println!("Stopped watching");
             }
             "delete" => {
-                if rest.is_empty() {
-                    println!("Usage: delete <message_id>");
-                } else {
-                    cmd_delete(&session, rest).await;
-                }
+                if rest.is_empty() { println!("Usage: delete <message_id>"); }
+                else { cmd_delete(&session, rest).await; }
             }
             _ => println!("Unknown command: '{cmd}'. Type 'help'"),
         }
