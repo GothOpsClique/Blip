@@ -1,3 +1,4 @@
+mod config;
 mod handlers;
 mod store;
 
@@ -10,7 +11,7 @@ use axum::{
     Router,
 };
 use log::{error, info};
-use std::env;
+
 
 use handlers::{MutationRoot, QueryRoot};
 use store::Store;
@@ -35,20 +36,22 @@ async fn main() {
     env_logger::init();
 
     let store = Store::new();
+    let config = config::Config::new();
 
     let schema = Schema::build(QueryRoot, MutationRoot, EmptySubscription)
         .data(store.clone())
         .finish();
 
-    let addr = env::args()
-        .nth(1)
-        .unwrap_or_else(|| "127.0.0.1:6666".to_string());
+    let addr = format!("{}:{}", config.host, config.port);
 
     let listener = tokio::net::TcpListener::bind(&addr)
         .await
-        .expect("Failed to bind to address");
+        .unwrap_or_else(|e| {
+            error!("Failed to bind to {}: {}", addr, e);
+            std::process::exit(1);
+        });
 
-    info!("GraphQL server listening on http://{}/graphql", addr);
+    info!("GraphQL server listening on http://{}", addr);
 
     let app = Router::new()
         .route("/graphql", axum::routing::post(graphql_handler).get(graphql_playground))

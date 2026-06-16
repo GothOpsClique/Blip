@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::RwLock;
+use log::debug;
 use protocol::{Channel, ChannelId, Guild, GuildId, Message, MessageId, User, UserId};
 
 #[derive(Clone, Default)]
@@ -13,6 +14,7 @@ pub struct Store {
 
 impl Store {
     pub fn new() -> Self {
+        debug!("Store initialized");
         Store {
             users: Arc::new(RwLock::new(HashMap::new())),
             guilds: Arc::new(RwLock::new(HashMap::new())),
@@ -22,7 +24,6 @@ impl Store {
     }
 
     // User operations
-
     pub async fn get_user(&self, id: &str) -> Option<User> {
         self.users.read().await.get(id).cloned()
     }
@@ -37,11 +38,11 @@ impl Store {
             username,
         };
         self.users.write().await.insert(user.id.0.clone(), user.clone());
+        debug!("User created: {}", user.id);
         user
     }
 
     // Guild operations
-
     pub async fn get_guild(&self, id: &str) -> Option<Guild> {
         self.guilds.read().await.get(id).cloned()
     }
@@ -57,6 +58,7 @@ impl Store {
             owner_id,
         };
         self.guilds.write().await.insert(guild.id.0.clone(), guild.clone());
+        debug!("Guild created: {}", guild.id);
         guild
     }
 
@@ -65,7 +67,6 @@ impl Store {
     }
 
     // Channel operations
-
     pub async fn get_channel(&self, id: &str) -> Option<Channel> {
         self.channels.read().await.get(id).cloned()
     }
@@ -87,6 +88,7 @@ impl Store {
             name,
         };
         self.channels.write().await.insert(channel.id.0.clone(), channel.clone());
+        debug!("Channel created: {}", channel.id);
         channel
     }
 
@@ -95,7 +97,6 @@ impl Store {
     }
 
     // Message operations
-
     pub async fn get_message(&self, id: &str) -> Option<Message> {
         self.messages.read().await.get(id).cloned()
     }
@@ -118,6 +119,8 @@ impl Store {
         content: String,
     ) -> Message {
         let id = MessageId(uuid::Uuid::new_v4().to_string());
+        let message_id_str = id.0.clone();
+        let channel_str = channel_id.0.clone();
         let message = Message {
             id: id.clone(),
             channel_id,
@@ -126,13 +129,16 @@ impl Store {
             content,
             timestamp: chrono::Utc::now().timestamp_millis(),
         };
-        self.messages.write().await.insert(id.0, message.clone());
+        self.messages.write().await.insert(message_id_str.clone(), message.clone());
+        debug!("Message created: {} in channel {}", message_id_str, channel_str);
         message
     }
 
     pub async fn delete_message(&self, id: &str) -> bool {
-        self.messages.write().await.remove(id).is_some()
+        let result = self.messages.write().await.remove(id).is_some();
+        if result {
+            debug!("Message deleted: {}", id);
+        }
+        result
     }
 }
-
-
